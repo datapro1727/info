@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กองพลทหารช่าง | ยินดีต้อนรับ</title>
+<meta name="description" content="กองพลทหารช่าง ค่ายบุรฉัตร จังหวัดราชบุรี">
+<meta name="theme-color" content="#18291b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --army:#18291b;
+  --army-2:#233b27;
+  --gold:#c5932a;
+  --gold-light:#e5c372;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+  font-family:"Prompt",sans-serif;
+}
+
+/* พื้นที่แสดงภาพเต็มหน้าจอ จัดกึ่งกลางทุกขนาดและทุกองศาการหมุน */
+.landing-hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:#000;
+}
+
+/* ย่อ-ขยายตามสัดส่วนภาพเสมอ ไม่ตัดขอบทั้งแนวตั้งและแนวนอน */
+.landing-hero img.hero-photo{
+  max-width:100%;
+  max-height:100dvh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  transform-origin:center center;
+  animation:subtleMotion 18s ease-in-out infinite alternate;
+}
+
+/* เงาไล่ระดับมุมล่างขวา เพื่อให้ปุ่ม "เข้าสู่เว็บไซต์" เด่นชัดเจน */
+.landing-hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 88% 88%, rgba(0,0,0,.75) 0%, rgba(0,0,0,.22) 38%, transparent 65%),
+    linear-gradient(to top, rgba(0,0,0,.42) 0%, transparent 25%);
+  pointer-events:none;
+}
+
+/* ปุ่มเข้าสู่เว็บไซต์มุมล่างขวา */
+.enter-btn{
+  position:fixed;
+  right:clamp(14px, 3vw, 38px);
+  bottom:clamp(14px, 3vw, 34px);
+  z-index:10;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--gold-light), var(--gold));
+  color:#171105;
+  text-decoration:none;
+  font-weight:700;
+  font-size:clamp(14px, 1.35vw, 17px);
+  letter-spacing:.02em;
+  border:1px solid rgba(255,246,214,.75);
+  box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(197,147,42,.35);
+  transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  animation:btnFadeIn .8s cubic-bezier(.22,1,.36,1) both;
+}
+
+.enter-btn:hover{
+  transform:translateY(-3px) scale(1.03);
+  filter:brightness(1.06);
+  box-shadow:0 16px 36px rgba(0,0,0,.65), 0 0 22px rgba(229,195,114,.45);
+}
+
+.enter-btn:active{
+  transform:translateY(-1px) scale(.99);
+}
+
+.enter-btn .arrow{
+  display:inline-block;
+  font-size:18px;
+  line-height:1;
+  transition:transform .25s ease;
+}
+
+.enter-btn:hover .arrow{
+  transform:translateX(4px);
+}
+
+.enter-btn:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:4px;
+}
+
+/* ลูกเล่นเคลื่อนไหวของภาพอย่างนุ่มนวล */
+@keyframes subtleMotion{
+  0%{
+    transform:scale(1) translate3d(0, 0, 0);
+  }
+  50%{
+    transform:scale(1.035) translate3d(-0.6%, -0.4%, 0);
+  }
+  100%{
+    transform:scale(1.025) translate3d(0.6%, -0.6%, 0);
+  }
+}
+
+@keyframes btnFadeIn{
+  0%{
+    opacity:0;
+    transform:translateY(14px);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .landing-hero img.hero-photo,
+  .enter-btn{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main class="landing-hero" aria-label="หน้าต้อนรับกองพลทหารช่าง">
+    <img class="hero-photo" src="landing.jpg" alt="กองพลทหารช่าง">
+  </main>
+
+  <a class="enter-btn" href="index.html">
+    <span>เข้าสู่เว็บไซต์</span>
+  </a>
+</body>
+</html>
